@@ -61,7 +61,8 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 - Never put secrets or personal data in this repo (it is public). Emails and AUD tags are Worker secrets.
 - **Repo visibility** (decided 2026-11-26): `ping` and `libreta` are public; `mesa`, `finanzas` and `respaldos`
   are private. Test data is always invented, never copied from real data. Public repos have GitHub secret
-  scanning and push protection on. **Before making a private repo public, review its whole git history** for
+  scanning and push protection on. Every repo, public or private, runs the gitleaks history scan in CI
+  (ADR-0012). **Before making a private repo public, review its whole git history** for
   secrets and personal data: anything ever committed stays in the history, and a public → private switch does not
   undo copies already made.
 - Keep `src/core/` generic: it is copied into every system.
@@ -95,17 +96,19 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 | [0009](docs/decisions/0009-pwa-refresh-on-focus.md) | Accepted (2026-11-26) | PWA refreshes on open/focus (not live); cached shell; offline queue for creations |
 | [0010](docs/decisions/0010-english-names.md) | Accepted (2026-11-26) | Code, API, database and docs in English; only the UI text is in Spanish |
 | [0011](docs/decisions/0011-browser-tests-with-playwright.md) | Proposed | PWA requirements tested with Playwright in CI against a test-only Worker that plays Access |
+| [0012](docs/decisions/0012-secret-scan-with-gitleaks.md) | Proposed | Every repo from the template scans its whole git history with a pinned gitleaks on every push |
 
 ## 4. Plan
 
 | # | PR | Status |
 | --- | --- | --- |
 | 1 | `docs/fundamentos`: this file, ADRs 0001–0010, specs, API contract, DB schema | Merged 2026-11-26 |
-| 2 | `feat/acceso`: tooling + CI + Access gate spec (`ACC-*`) + `/api/me` | Approved; merged into its stacked base, reaches `main` through #6 |
-| 3 | `feat/notas`: migration, audit log, notes API and audit spec (`NOTE-*`, `AUD-*`) | Approved; merged into its stacked base, reaches `main` through #6 |
-| 4 | `feat/pwa`: installable PWA, PWA spec (`PWA-*`) | Open (on top of 3) |
-| 5 | `feat/browser-tests`: Playwright tests for the PWA spec in CI (ADR-0011) | Open (on top of 4) |
-| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | After 1–5 merge and joakososa.dev moves |
+| 2 | `feat/acceso`: tooling + CI + Access gate spec (`ACC-*`) + `/api/me` | Merged; reached `main` through #6 |
+| 3 | `feat/notas`: migration, audit log, notes API and audit spec (`NOTE-*`, `AUD-*`) | Merged 2026-11-26 (#6) |
+| 4 | `feat/pwa`: installable PWA, PWA spec (`PWA-*`) | Merged; reached `main` through #6 |
+| 5 | `feat/browser-tests`: Playwright tests for the PWA spec in CI (ADR-0011) | Merged 2026-11-26 |
+| 5b | Secret scan with gitleaks in CI (ADR-0012) | Open |
+| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | Next (joakososa.dev moved 2026-11-26) |
 | 7 | `feat/mcp`: MCP connector with OAuth through Access | Spec + ADR first |
 | 8 | Mark repo as GitHub template | After 7 |
 
