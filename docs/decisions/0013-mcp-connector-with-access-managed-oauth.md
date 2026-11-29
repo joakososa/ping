@@ -1,6 +1,6 @@
 # ADR-0013: MCP connector authenticated by Access Managed OAuth
 
-- Status: Proposed
+- Status: Accepted (2026-11-29)
 - Date: 2026-11-29
 
 ## Context

@@ -18,8 +18,9 @@ browser / Android PWA ──▶ Cloudflare Access (only Joaquin) ──▶ Worke
 | Path | What |
 | --- | --- |
 | `src/core/` | **Template code**, copied as-is into every system: Access JWT verification, audit log |
-| `src/notes.ts` | Data access for this system (shared by the API and, later, the MCP tools) |
-| `src/app.ts` | Hono app: `/api/*` routes, `no-store`, Access middleware, static fallback |
+| `src/notes.ts` | Data access for this system (shared by the API and the MCP tools) |
+| `src/mcp.ts` | MCP connector: stateless `POST /mcp`, tools `ping_list_notes` and `ping_add_note` (ADR-0013) |
+| `src/app.ts` | Hono app: `/api/*` and `/mcp` routes, `no-store`, Access middleware, static fallback |
 | `src/index.ts` | Worker entry |
 | `web/` | PWA: `index.html`, `app.js`, `styles.css`, `manifest.webmanifest`, `sw.js`, `icons/` |
 | `migrations/` | D1 migrations (applied on every deploy) |
@@ -66,6 +67,14 @@ That is on purpose (fail closed). The tests cover the API with locally signed to
    - [ ] `curl -i https://ping.joakososa.dev/api/notes` without logging in does not return notes.
    - [ ] Install on Android (Chrome menu → Add to home screen / Install app) and add a note.
    - [ ] A row appears in `audit_log` for every write (D1 console: `SELECT * FROM audit_log ORDER BY id DESC`).
+7. **MCP connector for Claude** (ADR-0013, MCP connector authenticated by Access Managed OAuth):
+   - Zero Trust → Access controls → Applications → `ping` → Edit → **Advanced settings** → turn on **Managed OAuth**
+     (beta). Allowed redirect URIs: `https://claude.ai/api/mcp/auth_callback` and
+     `https://claude.com/api/mcp/auth_callback`. Access token lifetime 15 minutes; grant session duration 30 days.
+     Localhost and loopback clients off. **Save** (the button is at the bottom of the page).
+   - If the zone has Bot Fight Mode, "Block AI bots" or WAF rules, make sure they do not block `ping.joakososa.dev/mcp`.
+   - In Claude (web): Settings → Connectors → Add custom connector → `https://ping.joakososa.dev/mcp` → Connect →
+     Access login. Then run the hand checks at the end of `docs/specs/mcp.md`.
 
 ## Creating a new system from this template
 1. GitHub → *Use this template* → new private repo (e.g. `libreta`).

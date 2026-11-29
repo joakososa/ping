@@ -37,6 +37,12 @@ Body: `{ "version": number, "text"?: string, "delete"?: true }` (at least one of
 - `200 Note` updated (or soft-deleted: `deletedAt` set)
 - `400` invalid input · `404` unknown or deleted · `409 { error, current: Note }` stale `version`
 
+### `POST /mcp` (MCP connector)
+MCP Streamable HTTP, stateless: one JSON-RPC message per POST, plain JSON answer, no `Mcp-Session-Id`
+(spec: `docs/specs/mcp.md`, ADR-0013). Same Access gate and `Cache-Control: no-store` as `/api/*`. Tools:
+`ping_list_notes { limit? }` and `ping_add_note { id?, text }`. Tool errors are results with `isError: true`
+(message in Spanish); an unknown tool is a JSON-RPC error. `GET` and `DELETE /mcp` answer `405`.
+
 ## Status codes common to every route
 
 | Code | When |
