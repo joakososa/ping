@@ -97,6 +97,7 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 | [0010](docs/decisions/0010-english-names.md) | Accepted (2026-11-26) | Code, API, database and docs in English; only the UI text is in Spanish |
 | [0011](docs/decisions/0011-browser-tests-with-playwright.md) | Accepted (2026-11-29) | PWA requirements tested with Playwright in CI against a test-only Worker that plays Access |
 | [0012](docs/decisions/0012-secret-scan-with-gitleaks.md) | Accepted (2026-11-29) | Every repo from the template scans its whole git history with a pinned gitleaks on every push |
+| [0013](docs/decisions/0013-mcp-connector-with-access-managed-oauth.md) | Proposed | MCP connector at stateless `POST /mcp`, authenticated by Access Managed OAuth on the same Access app; the Worker re-checks the same JWT |
 
 ## 4. Plan
 
@@ -107,9 +108,11 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 | 3 | `feat/notas`: migration, audit log, notes API and audit spec (`NOTE-*`, `AUD-*`) | Done (2026-11-26, #6) |
 | 4 | `feat/pwa`: installable PWA, PWA spec (`PWA-*`) | Done (2026-11-26, through #6) |
 | 5 | `feat/browser-tests`: Playwright tests for the PWA spec in CI (ADR-0011) | Done (2026-11-26) |
-| 5b | Secret scan with gitleaks in CI (ADR-0012) | Open (#9) |
-| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | Next (joakososa.dev moved 2026-11-26) |
-| 7 | `feat/mcp`: MCP connector with OAuth through Access | Spec + ADR first |
+| 5b | Secret scan with gitleaks in CI (ADR-0012) | Done (2026-11-29, #9) |
+| 5c | README: setup order and non-production deploy command | Done (2026-11-29, #10) |
+| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | In progress (Joaquin) |
+| 7a | MCP connector: ADR-0013 + spec (`MCP-*`) | Open |
+| 7b | MCP connector: tests + code | After 7a is approved |
 | 8 | Mark repo as GitHub template | After 7 |
 
 ## 5. Commands
