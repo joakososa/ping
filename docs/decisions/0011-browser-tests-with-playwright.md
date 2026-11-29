@@ -1,6 +1,6 @@
 # ADR-0011: Browser tests with Playwright in CI
 
-- Status: Proposed
+- Status: Accepted (2026-11-29)
 - Date: 2026-11-24
 
 ## Context
