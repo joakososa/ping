@@ -2,7 +2,7 @@
 
 Stage-1 proof system and **template repo** for Joaquin's personal systems (Libreta, Mesa, Finanzas…): a
 Cloudflare Worker with a D1 database, a private API behind Cloudflare Access, an installable PWA, an audit log,
-and (later) an MCP connector for Claude. Throwaway data only.
+and an MCP connector for Claude. Throwaway data only.
 
 Cross-system plan and context: Joaquin's context folder `2026 - Migraciones` (`AGENTS.md`, `docs/plan/`).
 
@@ -110,9 +110,10 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 | 5 | `feat/browser-tests`: Playwright tests for the PWA spec in CI (ADR-0011) | Done (2026-11-26) |
 | 5b | Secret scan with gitleaks in CI (ADR-0012) | Done (2026-11-29, #9) |
 | 5c | README: setup order and non-production deploy command | Done (2026-11-29, #10) |
-| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | In progress (Joaquin) |
+| 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | Done (2026-11-29); PWA-08 (session expiry) still to see |
 | 7a | MCP connector: ADR-0013 + spec (`MCP-*`) | Done (2026-11-29, #11) |
-| 7b | MCP connector: tests + code | Open |
+| 7b | MCP connector: tests + code | Done (2026-11-29, #12); works from claude.ai web, Android and Claude Code |
+| 7c | Stop tracking `test-results/.last-run.json` | Open (#13) |
 | 8 | Mark repo as GitHub template | After 7 |
 
 ## 5. Commands
