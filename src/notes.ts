@@ -1,4 +1,4 @@
-// Data access for `notes`. Shared by the HTTP API (actor "pwa") and, later, the MCP tools (actor "mcp").
+// Data access for `notes`. Shared by the HTTP API (actor "pwa") and the MCP tools (actor "mcp").
 
 import { auditIfChanged, type Actor } from "./core/audit";
 
@@ -47,10 +47,11 @@ function validateText(text: unknown): string | { message: string } {
   return trimmed;
 }
 
-export async function listNotes(db: D1Database): Promise<Note[]> {
-  const { results } = await db
-    .prepare("SELECT * FROM notes WHERE deleted_at IS NULL ORDER BY created_at DESC")
-    .all<NoteRow>();
+/** Visible notes, newest first. `limit` (a positive integer, validated by the caller) caps how many are returned. */
+export async function listNotes(db: D1Database, limit?: number): Promise<Note[]> {
+  const sql = "SELECT * FROM notes WHERE deleted_at IS NULL ORDER BY created_at DESC";
+  const stmt = limit === undefined ? db.prepare(sql) : db.prepare(`${sql} LIMIT ?`).bind(limit);
+  const { results } = await stmt.all<NoteRow>();
   return results.map(fromRow);
 }
 
