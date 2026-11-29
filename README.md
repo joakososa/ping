@@ -44,15 +44,22 @@ That is on purpose (fail closed). The tests cover the API with locally signed to
 
 1. **D1:** database `ping` (done; its id is in `wrangler.jsonc`).
 2. **Team domain:** `joakososa.cloudflareaccess.com` (done; in `wrangler.jsonc` as `vars.TEAM_DOMAIN`).
-3. **Access application:** Zero Trust → Access → Applications → Add → Self-hosted, domain `ping.joakososa.dev`.
-   Policy: Allow, include Emails = Joaquin's email. Session duration: 1 month. Copy the **Application Audience
-   (AUD) tag**.
-4. **Worker secrets** (Workers & Pages → ping → Settings → Variables and Secrets, type *Secret*):
-   `POLICY_AUD` = the AUD tag, `ALLOWED_EMAIL` = Joaquin's email. Secrets are kept across deploys.
-5. **Deploy on merge (Workers Builds):** Workers & Pages → Create → Import a repository → `joakososa/ping`.
-   Build command `npm run check`, deploy command `npm run deploy`, production branch `main`.
-   No Cloudflare token is stored in GitHub. If the deploy cannot apply migrations, give the build's API token
-   D1 edit permission (Settings → Build).
+3. **Access application** (first, so the domain is protected from the moment it exists): Zero Trust → Access →
+   Applications → Add → Self-hosted, domain `ping.joakososa.dev`. Policy: Allow, include Emails = Joaquin's email.
+   Session duration: 1 month. Copy the **Application Audience (AUD) tag**.
+4. **Deploy on merge (Workers Builds):** Workers & Pages → Create → Import a repository → `joakososa/ping`.
+   - Build command `npm run check`; deploy command `npm run deploy` (applies the D1 migrations, then deploys);
+     production branch `main`.
+   - **Non-production branch deploy command: `npx wrangler versions upload`.** Branch builds only upload a version
+     (no traffic, no URL because `preview_urls` is off) and never touch the database. Do not use
+     `npx wrangler preview`: it needs a `previews` block and would create public preview URLs.
+   - Leave "Protect with Cloudflare Access" for previews off: workers.dev and preview URLs are disabled, so there
+     is nothing for it to protect. The custom domain is protected by the application of step 3.
+   - No Cloudflare token is stored in GitHub. If the deploy cannot apply migrations, give the build's API token
+     D1 edit permission (Settings → Build).
+   - The first build creates the Worker. Until step 5 is done, `/api` answers 500 on purpose (fails closed).
+5. **Worker secrets** (Workers & Pages → ping → Settings → Variables and Secrets, type *Secret*; the Worker exists
+   after step 4): `POLICY_AUD` = the AUD tag, `ALLOWED_EMAIL` = Joaquin's email. Secrets are kept across deploys.
 6. **Checklist after the first deploy:**
    - [ ] `https://ping.joakososa.dev` asks for the Access login, then opens.
    - [ ] Workers & Pages → ping → Settings → Domains & Routes: **workers.dev and Preview URLs disabled**.
