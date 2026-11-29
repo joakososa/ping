@@ -1,6 +1,6 @@
 # ADR-0012: Secret scan with gitleaks in CI
 
-- Status: Proposed
+- Status: Accepted (2026-11-29)
 - Date: 2026-11-28
 
 ## Context
