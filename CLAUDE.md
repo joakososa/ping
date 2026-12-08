@@ -113,8 +113,8 @@ Commits in a PR follow that order (tests commit, then implementation commit) whe
 | 6 | Setup in Cloudflare (Joaquin, steps in README) + first deploy + checklist | Done (2026-11-29); PWA-08 (session expiry) still to see |
 | 7a | MCP connector: ADR-0013 + spec (`MCP-*`) | Done (2026-11-29, #11) |
 | 7b | MCP connector: tests + code | Done (2026-11-29, #12); works from claude.ai web, Android and Claude Code |
-| 7c | Stop tracking `test-results/.last-run.json` | Open (#13) |
-| 8 | Mark repo as GitHub template | After 7 |
+| 7c | Stop tracking `test-results/.last-run.json` | Done (2026-11-29, #13) |
+| 8 | Mark repo as GitHub template | Done (2026-11-30, by Joaquin in the repo settings) |
 
 ## 5. Commands
 
