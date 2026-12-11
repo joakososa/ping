@@ -27,15 +27,18 @@ browser / Android PWA ──▶ Cloudflare Access (only Joaquin) ──▶ Worke
 | `test/` | Vitest tests that run inside the Workers runtime with a real local D1 |
 
 ## Docs
-Working rules, ADR index and plan: [CLAUDE.md](CLAUDE.md). API contract: [docs/api.md](docs/api.md). Schema:
-[docs/db-schema.md](docs/db-schema.md). Specs: [docs/specs/](docs/specs/).
+Working rules: [AGENTS.md](AGENTS.md). Plan: [docs/PLAN.md](docs/PLAN.md). Architecture:
+[docs/architecture.md](docs/architecture.md). ADRs: [docs/decisions/](docs/decisions/README.md). Specs:
+[docs/specs/](docs/specs/). API contract: [docs/api.md](docs/api.md). Schema: [docs/db-schema.md](docs/db-schema.md).
 
 ## Development
 
 ```sh
 npm ci
-npm run check        # typecheck + tests
-npm run types        # after changing wrangler.jsonc
+npm run check        # typecheck + tests (required before every PR)
+npm run test:e2e     # browser tests of the PWA (Playwright; PW_CHROME_PATH=<chrome> to use an installed Chrome)
+npm run types        # regenerate worker-configuration.d.ts after changing wrangler.jsonc
+npm run dev          # local server
 ```
 
 `npm run dev` serves the PWA, but every `/api` call answers `500` locally because Access is not configured there.
@@ -81,12 +84,13 @@ That is on purpose (fail closed). The tests cover the API with locally signed to
 ## Creating a new system from this template
 Learned building `libreta` (its PRs #8 and #11 are worked examples).
 
-1. GitHub → *Use this template* → new repo. Public or private per the repo visibility rule in `CLAUDE.md` (public
+1. GitHub → *Use this template* → new repo. Public or private per the repo visibility rule in `AGENTS.md` (public
    repos: secret scanning and push protection on). Turn on *Automatically delete head branches* (stacked PRs).
 2. Rename `ping` in its own PR, before the Cloudflare setup: `wrangler.jsonc` (Worker name, route/custom domain,
    D1 `database_name` and `database_id`), `package.json`, `test/helpers.ts`, `web/manifest.webmanifest`,
    `web/index.html`, the service worker cache name and the README setup steps; then `npm run types`.
-3. Keep `src/core/` and the ADRs (continue the numbering). Replace the specs, the migrations, the routes in
+3. Rewrite the top of `AGENTS.md` and its repo-specific rules for the system. Keep `src/core/` and the ADRs
+   (continue the numbering; reset `docs/PLAN.md`). Replace the specs, the migrations, the routes in
    `src/app.ts`, the MCP tools and the PWA with the system's own.
 4. Keep the **notes example** until the system's first real feature (API and MCP tools) replaces it, then remove it
    in its own PR: `src/notes.ts`, its routes in `src/app.ts`, the `ping_*` tools in `src/mcp.ts`,
