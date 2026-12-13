@@ -39,5 +39,6 @@ package (ADR-0002). Each system has its own repo, Worker, D1 database and Access
   `workers_dev` and `preview_urls` off, so the custom domain behind Access is the only entry (ADR-0008).
 
 ## Docs
-Working method: [`AGENTS.md`](../AGENTS.md) (ADR-0014). Contracts: today [`api.md`](api.md) and
-[`db-schema.md`](db-schema.md); they move to `docs/contracts/` as OpenAPI and ODCS (plan row 10b).
+Working method: [`AGENTS.md`](../AGENTS.md) (ADR-0014). Contracts: [`contracts/openapi.yaml`](contracts/openapi.yaml)
+(HTTP API and MCP endpoint) and [`contracts/database.odcs.yaml`](contracts/database.odcs.yaml) (D1 schema), each
+checked by a contract test (`test/contract-*.test.ts`).
