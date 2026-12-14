@@ -20,7 +20,7 @@
 | PWA-06 | Editing and deleting are based on the note as the app last read it. If the note changed meanwhile, the app says so and shows the current version. |
 | PWA-07 | Deleting needs two taps (no browser pop-up dialogs). |
 | PWA-08 | When the Access session expires, the app says so and offers "Entrar de nuevo", which goes through the Access login. |
-| PWA-09 | The app's offline copy of itself never keeps the server's answers: the only notes kept on the device are the ones the app saves on purpose (PWA-02, PWA-05). |
+| PWA-09 | To open without connection, the app keeps a copy of itself (screens, styles, icons), never of the data the server returns. The only notes kept on the device are the ones the app keeps on purpose (PWA-02, PWA-05). |
 | PWA-10 | The UI is in Spanish, readable in light and dark mode, and usable at 360 px width. |
 
 ## Who checks what
