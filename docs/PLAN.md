@@ -17,6 +17,6 @@ Build order and status. Updated by Claude in every PR.
 | 7c | Stop tracking `test-results/.last-run.json` | Done (2026-11-29, #13) |
 | 8 | Mark repo as GitHub template | Done (2026-11-30, by Joaquin in the repo settings) |
 | 9 | README: plan rows done, Workers Builds options, creating a system from the template | Done (2026-12-09, #14–#16) |
-| 10a | SDD template (ADR-0014): `AGENTS.md`, this plan, `docs/architecture.md`, ADR renames and index | In review |
-| 10b | Contracts: OpenAPI for the API and ODCS for the database, with contract tests (replace `docs/api.md` and `docs/db-schema.md`) | Next |
-| 10c | Specs rewritten as functional requirements; implementation details moved to ADRs and contracts | After 10b |
+| 10a | SDD template (ADR-0014): `AGENTS.md`, this plan, `docs/architecture.md`, ADR renames and index | Done (2026-12-13, #17) |
+| 10b | Contracts: OpenAPI for the API and ODCS for the database, with contract tests (replace `docs/api.md` and `docs/db-schema.md`) | In review |
+| 10c | Specs rewritten as functional requirements; implementation details moved to ADRs and contracts | Next |
