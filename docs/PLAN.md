@@ -19,4 +19,4 @@ Build order and status. Updated by Claude in every PR.
 | 9 | README: plan rows done, Workers Builds options, creating a system from the template | Done (2026-12-09, #14–#16) |
 | 10a | SDD template (ADR-0014): `AGENTS.md`, this plan, `docs/architecture.md`, ADR renames and index | Done (2026-12-13, #17) |
 | 10b | Contracts: OpenAPI for the API and ODCS for the database, with contract tests (replace `docs/api.md` and `docs/db-schema.md`) | Done (2026-12-14, #18) |
-| 10c | Specs rewritten as functional requirements; implementation details moved to ADRs and contracts (ADR-0015) | In review |
+| 10c | Specs rewritten as functional requirements; implementation details moved to ADRs and contracts (ADR-0015) | Done (2026-12-14, #19) |
