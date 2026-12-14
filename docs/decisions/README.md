@@ -20,3 +20,4 @@ One file per decision: `ADR-NNNN-<title>.md`. Status starts as **Proposed**; Joa
 | [0012](ADR-0012-secret-scan-with-gitleaks.md) | Accepted (2026-11-29) | Every repo from the template scans its whole git history with a pinned gitleaks on every push |
 | [0013](ADR-0013-mcp-connector-with-access-managed-oauth.md) | Accepted (2026-11-29) | MCP connector at stateless `POST /mcp`, authenticated by Access Managed OAuth on the same Access app; the Worker re-checks the same JWT |
 | [0014](ADR-0014-sdd-working-template.md) | Accepted (2026-12-13) | `AGENTS.md` from Joaquin's SDD template; specs are functional only, implementation goes in ADRs; OpenAPI and ODCS contracts with contract tests; plan and architecture in their own files |
+| [0015](ADR-0015-implementation-details-out-of-the-specs.md) | Accepted (2026-12-14) | `ping`'s specs rewritten as functional requirements (same ids and behavior); where each removed implementation detail lives now (contracts, ADRs) |
