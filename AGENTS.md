@@ -25,7 +25,10 @@ audit log, and an MCP connector for Claude. Throwaway data only.
 - `docs/architecture.md`: how the system is built, including the stack.
 - `docs/contracts/`: interface contracts of modules or components: the HTTP API as OpenAPI, the database as ODCS
   (schema and its rules, no SLAs). The code must comply with them, and contract tests check that it does.
-- `docs/PLAN.md`: the build order and the current status.
+- `docs/PLAN.md`: the build order and the current status. For every row not yet done, a `Depends on` column says
+  what it cannot start without (`—` when nothing), and a "Parallel work" note under the table names which open
+  rows can run at the same time and what they must not share (files, a contract, Joaquin's PC, a step only he
+  can do). Defining it is required; working in parallel is not.
 - `docs/tests/`: the spec → test trace, one file per spec file. The PR's "Tests / verificación" table is taken
   from here.
 - `docs/decisions/ADR-NNNN-<title>.md`: every important decision is an ADR written by `Claude` from what was agreed
