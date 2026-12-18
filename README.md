@@ -90,8 +90,8 @@ Learned building `libreta` (its PRs #8 and #11 are worked examples).
    D1 `database_name` and `database_id`), `package.json`, `test/helpers.ts`, `web/manifest.webmanifest`,
    `web/index.html`, the service worker cache name and the README setup steps; then `npm run types`.
 3. Rewrite the top of `AGENTS.md` and its repo-specific rules for the system. Keep `src/core/` and the ADRs
-   (continue the numbering; reset `docs/PLAN.md`). Replace the specs, the migrations, the routes in
-   `src/app.ts`, the MCP tools and the PWA with the system's own.
+   (continue the numbering; reset `docs/PLAN.md`, keeping its `Depends on` column and "Parallel work" note).
+   Replace the specs, the migrations, the routes in `src/app.ts`, the MCP tools and the PWA with the system's own.
 4. Keep the **notes example** until the system's first real feature (API and MCP tools) replaces it, then remove it
    in its own PR: `src/notes.ts`, its routes in `src/app.ts`, the `ping_*` tools in `src/mcp.ts`,
    `test/notes.test.ts`, `docs/specs/notes.md` and `docs/tests/notes.md`, its paths in `docs/contracts/openapi.yaml`, its table in `docs/contracts/database.odcs.yaml`, and the
